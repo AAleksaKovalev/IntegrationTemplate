@@ -1,0 +1,17 @@
+{
+  "orderId": "ORD-20240417-002",
+  "customerId": "CUST-0001",
+  "customerFirstName": "Мария",
+  "customerLastName": "Сидорова",
+  "customerEmail": "m.sidorova@example.com",
+  "phoneRaw": "8(495)1234567",
+  "status": "FAILED",
+  "totalAmountKopecks": 0,
+  "currency": "usd",
+  "itemCount": 1,
+  "description": "Оплата не прошла",
+  "createdAtEpoch": 1713348000000,
+  "sourceSystem": "mobile",
+  "priorityCode": 1,
+  "internalNote": null
+}

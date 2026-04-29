@@ -1,0 +1,17 @@
+{
+  "orderId": "ORD-20240417-004",
+  "customerId": "CUST-0003",
+  "customerFirstName": "Елена",
+  "customerLastName": "Новикова",
+  "customerEmail": "e.novikova@example.com",
+  "phoneRaw": "+79161234567",
+  "status": "PROCESSING",
+  "totalAmountKopecks": 1500000,
+  "currency": "RUB",
+  "itemCount": 12,
+  "description": "Очень длинное описание заказа, которое превышает лимит в пятьсот символов и должно быть обрезано процессором TruncateProcessor. Здесь намеренно добавлен длинный текст чтобы проверить корректность усечения строки и добавления суффикса. Добавим ещё немного текста для надёжности: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+  "createdAtEpoch": 1713348000000,
+  "sourceSystem": "  WEB  ",
+  "priorityCode": 3,
+  "internalNote": "не должно попасть в output"
+}

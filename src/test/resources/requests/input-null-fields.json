@@ -1,0 +1,17 @@
+{
+  "orderId": "ORD-20240417-003",
+  "customerId": "CUST-0002",
+  "customerFirstName": "Алексей",
+  "customerLastName": "Козлов",
+  "customerEmail": null,
+  "phoneRaw": null,
+  "status": null,
+  "totalAmountKopecks": null,
+  "currency": null,
+  "itemCount": null,
+  "description": null,
+  "createdAtEpoch": null,
+  "sourceSystem": "api",
+  "priorityCode": null,
+  "internalNote": null
+}

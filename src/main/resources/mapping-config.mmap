@@ -1,0 +1,54 @@
+# ============================================================
+# mapping-config.mmap — единый маппинг событий заказа
+# ============================================================
+# Один блок OrderMapping покрывает все три выходных типа:
+#   OutputMessage, ResultMessage (успех), ResultMessage (ошибка).
+#
+# Поля, специфичные для ResultMessage (success, outputTopic,
+# outputPartition, outputOffset, errorMessage), передаются
+# вызывающим кодом прямо в source-карту — DSL прокидывает их как есть.
+#
+# Jackson при конвертации Map → конкретный record игнорирует
+# лишние ключи, поэтому один и тот же результирующий Map
+# безопасно используется для любого целевого типа.
+# ============================================================
+
+mapping OrderMapping {
+
+    # ── Идентификаторы ──────────────────────────────────────
+    orderId    -> orderId        # OutputMessage.orderId
+    orderId    -> inputId        # ResultMessage.inputId
+    customerId -> customerId
+
+    # ── Имя клиента ─────────────────────────────────────────
+    (customerFirstName, customerLastName) -> fullName | ConcatProcessor(separator=" ")
+
+    # ── Контакты ────────────────────────────────────────────
+    customerEmail -> email | TrimProcessor | LowerCaseProcessor
+    phoneRaw      -> phone | PhoneNormalizerProcessor
+
+    # ── Статус ──────────────────────────────────────────────
+    status -> statusCode  | OrderStatusCodeProcessor
+    status -> statusLabel | OrderStatusLabelProcessor  when status != null
+    $"UNKNOWN" -> statusLabel                          when status == null
+
+    # ── Финансы ─────────────────────────────────────────────
+    totalAmountKopecks -> totalAmountRubles | KopecksToRublesProcessor
+    currency -> currency | TrimProcessor | UpperCaseProcessor | DefaultValueProcessor(default="RUB")
+
+    # ── Прочие поля заказа ──────────────────────────────────
+    itemCount    -> itemCount
+    description  -> description | TruncateProcessor(maxLength=500, suffix="...")
+    sourceSystem -> source | TrimProcessor | LowerCaseProcessor | DefaultValueProcessor(default="unknown")
+    priorityCode -> priority | PriorityLabelProcessor
+    createdAtEpoch -> createdAt | EpochToIsoProcessor
+    $"v2"          -> schemaVersion
+    ignore internalNote
+
+    # ── Поля ResultMessage (pre-populated вызывающим кодом) ─
+    outputTopic     -> outputTopic
+    outputPartition -> outputPartition
+    outputOffset    -> outputOffset
+    success         -> success
+    errorMessage    -> errorMessage
+}

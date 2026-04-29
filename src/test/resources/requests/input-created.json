@@ -1,0 +1,17 @@
+{
+  "orderId": "ORD-20240417-001",
+  "customerId": "CUST-9876",
+  "customerFirstName": "Иван",
+  "customerLastName": "Петров",
+  "customerEmail": "  Ivan.Petrov@Example.com  ",
+  "phoneRaw": "+7 (999) 123-45-67",
+  "status": "CREATED",
+  "totalAmountKopecks": 349900,
+  "currency": "rub",
+  "itemCount": 3,
+  "description": "Заказ канцелярских товаров для офиса",
+  "createdAtEpoch": 1713348000000,
+  "sourceSystem": "web",
+  "priorityCode": 2,
+  "internalNote": "VIP клиент"
+}
